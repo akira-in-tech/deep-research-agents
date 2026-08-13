@@ -1,8 +1,12 @@
 # Deep Research Agents
 
-An enterprise-grade multi-agent deep research system built with TypeScript, NestJS, and GraphQL. Given a single natural-language question, eight specialized AI agents collaborate to autonomously plan the research, retrieve evidence from both the live web and an internal vector knowledge base, cross-verify and score that evidence, iteratively fill gaps, and produce a fully-cited deep research report.
+[![CI](https://github.com/akira-in-tech/deep-research-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/akira-in-tech/deep-research-agents/actions/workflows/ci.yml)
 
-The system is API-first: the entire pipeline is exposed through a single GraphQL query, making it straightforward for other services to embed deep research as a capability.
+A TypeScript and NestJS reference implementation of an eight-agent deep-research workflow. Given a natural-language question, specialized agents plan research, retrieve web and private evidence, judge source quality, fill evidence gaps, and assemble a cited report through GraphQL.
+
+This repository captures the earlier architectural exploration behind [Evident](https://github.com/akira-in-tech/enterprise-agentic-research-platform), the current Python, FastAPI, LangGraph, PostgreSQL, Redis, Vue, and AWS portfolio platform. It remains useful as a compact NestJS, GraphQL, BullMQ, and TypeORM implementation rather than competing with Evident as a second flagship product.
+
+> **Deployment boundary:** this project is an authenticated-network reference service, not a hosted public multi-tenant SaaS. GraphQL `userId` and `sessionId` values are persistence namespaces, not verified identities. Put the API behind an identity-aware gateway before exposing it outside a trusted environment.
 
 ## Why this exists
 
@@ -330,6 +334,8 @@ npm run build
 npm run lint
 npm test -- --runInBand
 npm run test:e2e -- --runInBand
+npm run check
+npm audit --omit=dev --audit-level=high
 ```
 
 The GitHub Actions workflow runs formatting, lint, build, unit tests, and PostgreSQL/Milvus integration tests. To build and run the full production-style stack locally:

@@ -1,10 +1,10 @@
 {
   "name": "deepresearch-ts",
   "version": "0.0.1",
-  "description": "",
-  "author": "",
+  "description": "TypeScript and NestJS reference implementation of an eight-agent research workflow",
+  "author": "Akira",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24.11.0"
   },
@@ -29,7 +29,8 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" README.md && eslint \"{src,apps,libs,test}/**/*.ts\" && npm run build && npm test -- --runInBand"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.106.0",
